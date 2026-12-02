@@ -224,11 +224,7 @@ export default function Navbar() {
         <div className="border-b border-[#e5dac8]/90 bg-[rgba(255,252,246,0.94)] backdrop-blur-xl supports-[backdrop-filter]:bg-[rgba(255,252,246,0.86)]">
           <div className="mx-auto max-w-[1536px] px-3 sm:px-5 lg:px-8">
             <div
-              className={`flex items-center gap-2.5 transition-[min-height] duration-300 sm:gap-3 lg:gap-4 xl:gap-6 ${
-                scrolled
-                  ? "min-h-[66px] lg:min-h-[70px]"
-                  : "min-h-[72px] lg:min-h-[80px]"
-              }`}
+              className="flex min-h-[72px] items-center gap-2.5 sm:gap-3 lg:min-h-[80px] lg:gap-4 xl:gap-6"
             >
               <button
                 ref={menuButtonRef}

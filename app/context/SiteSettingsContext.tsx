@@ -26,7 +26,7 @@ const defaultSettings: SiteSettings = {
     footerTitle: process.env.NEXT_PUBLIC_SITE_NAME || 'STREETRIOT',
     footerDescription:
         process.env.NEXT_PUBLIC_FOOTER_DESCRIPTION ||
-        'Forging the future of urban streetwear. Precision engineered, culturally driven, and globally distributed.',
+        'Cold pressed oils and natural masalas for flavourful, everyday home cooking.',
     companyAddress: process.env.NEXT_PUBLIC_COMPANY_ADDRESS || '',
     companyEmail: process.env.NEXT_PUBLIC_COMPANY_EMAIL || '',
     companyPhone: process.env.NEXT_PUBLIC_COMPANY_PHONE || '',

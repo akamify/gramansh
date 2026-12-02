@@ -305,7 +305,7 @@ export function normalizeBackendProduct(input: unknown): Product {
     return product;
 }
 
-export async function fetchBackendProducts(query?: string): Promise<Product[]> {
+export async function fetchBackendProducts(query?: string, options?: { throwOnError?: boolean }): Promise<Product[]> {
     const rawCandidates = getBackendBaseUrlCandidates();
     const baseCandidates = (() => {
         if (typeof window !== 'undefined') {
@@ -327,8 +327,7 @@ export async function fetchBackendProducts(query?: string): Promise<Product[]> {
                 method: 'GET',
                 cache: 'no-store',
                 signal: controller.signal,
-            });
-            clearTimeout(timeout);
+            }).finally(() => clearTimeout(timeout));
 
             if (!response.ok) continue;
 
@@ -345,6 +344,7 @@ export async function fetchBackendProducts(query?: string): Promise<Product[]> {
         }
     }
 
+    if (options?.throwOnError) throw new Error('Products are temporarily unavailable.');
     return [];
 }
 

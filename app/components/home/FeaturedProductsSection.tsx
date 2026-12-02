@@ -20,11 +20,11 @@ import { fetchFeaturedProducts } from "@/app/lib/productsClient";
 function FeaturedCardSkeleton() {
   return (
     <div className="overflow-hidden rounded-[30px] border border-[#eadfcd] bg-white p-4 shadow-[0_14px_35px_rgba(87,67,25,0.05)]">
-      <div className="aspect-[4/4.6] animate-pulse rounded-[24px] bg-[linear-gradient(135deg,#f5efe4_0%,#ece4d2_100%)]" />
-      <div className="mt-4 h-5 w-2/3 animate-pulse rounded bg-[#ece4d2]" />
-      <div className="mt-3 h-4 w-full animate-pulse rounded bg-[#f5efe4]" />
-      <div className="mt-2 h-4 w-4/5 animate-pulse rounded bg-[#f5efe4]" />
-      <div className="mt-5 h-11 animate-pulse rounded-2xl bg-[#ece4d2]" />
+      <div className="aspect-[4/4.6] rounded-[24px] bg-[linear-gradient(135deg,#f5efe4_0%,#ece4d2_100%)]" />
+      <div className="mt-4 h-5 w-2/3 rounded bg-[#ece4d2]" />
+      <div className="mt-3 h-4 w-full rounded bg-[#f5efe4]" />
+      <div className="mt-2 h-4 w-4/5 rounded bg-[#f5efe4]" />
+      <div className="mt-5 h-11 rounded-2xl bg-[#ece4d2]" />
     </div>
   );
 }
@@ -164,7 +164,7 @@ function ProductCard({
   const productHref = createProductHref(product);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[30px] border border-[#eadfcd] bg-white p-4 shadow-[0_14px_35px_rgba(87,67,25,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(87,67,25,0.12)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[30px] border border-[#eadfcd] bg-white p-4 shadow-[0_14px_35px_rgba(87,67,25,0.05)] transition duration-300 hover:shadow-[0_20px_50px_rgba(87,67,25,0.12)]">
       <Link
         href={productHref}
         className="relative block aspect-[4/4.6] overflow-hidden rounded-[24px] bg-[radial-gradient(circle_at_top,#fffdf7,transparent_45%),linear-gradient(180deg,#fffef9,#efe2cc)]"
@@ -185,7 +185,7 @@ function ProductCard({
           <ResilientProductImage
             sources={imageSources}
             alt={product.name}
-            className="h-full w-full object-contain p-4 transition-transform duration-700 group-hover:scale-[1.03]"
+            className="h-full w-full object-contain p-4 transition-transform duration-200"
           />
         ) : null}
 

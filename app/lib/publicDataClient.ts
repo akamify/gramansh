@@ -8,6 +8,7 @@ export type PublicBanner = {
   subtitle: string;
   href: string;
   img: string;
+  mobileImg?: string;
 };
 
 export type PublicTestimonial = {
@@ -115,6 +116,7 @@ function mapBanner(value: unknown): PublicBanner | null {
     subtitle: String(row.subtitle || ""),
     href: href || "/shop",
     img: image,
+    mobileImg: String(row.mobileImageUrl || row.mobileImg || "").trim(),
   };
 }
 

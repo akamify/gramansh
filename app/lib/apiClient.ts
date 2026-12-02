@@ -317,6 +317,7 @@ export interface AdminBanner {
     title: string;
     subtitle: string;
     imageUrl: string;
+    mobileImageUrl?: string;
     imagePublicId?: string;
     targetUrl: string;
     width: number;
@@ -1429,7 +1430,7 @@ const mapSiteSettings = (value: unknown): SiteSettings => {
         footerTitle: decodeHtmlEntities(row.footerTitle || row.siteName || 'STREETRIOT'),
         footerDescription: decodeHtmlEntities(
             row.footerDescription ||
-            'Forging the future of urban streetwear. Precision engineered, culturally driven, and globally distributed.'
+            'Cold pressed oils and natural masalas for flavourful, everyday home cooking.'
         ),
         companyAddress: decodeHtmlEntities(row.companyAddress || ''),
         companyEmail: decodeHtmlEntities(row.companyEmail || ''),
@@ -1551,6 +1552,7 @@ const mapBanner = (value: unknown): AdminBanner => {
         title: String(row.title || ''),
         subtitle: String(row.subtitle || ''),
         imageUrl: String(row.imageUrl || ''),
+        mobileImageUrl: String(row.mobileImageUrl || ''),
         imagePublicId: row.imagePublicId ? String(row.imagePublicId) : undefined,
         targetUrl: String(row.targetUrl || ''),
         width: Number(row.width || 1200),
@@ -1651,6 +1653,7 @@ export async function createAdminBanner(payload: {
     height?: number;
     image?: File;
     imageUrl?: string;
+    mobileImageUrl?: string;
 }) {
     const form = new FormData();
     form.append('title', payload.title || '');
@@ -1662,6 +1665,7 @@ export async function createAdminBanner(payload: {
     form.append('height', String(payload.height ?? 675));
     if (payload.image) form.append('image', payload.image);
     if (payload.imageUrl) form.append('imageUrl', payload.imageUrl);
+    if (payload.mobileImageUrl !== undefined) form.append('mobileImageUrl', payload.mobileImageUrl);
 
     const data = await request('/admin/banners', {
         method: 'POST',
@@ -1682,6 +1686,7 @@ export async function updateAdminBanner(
         height: number;
         image: File;
         imageUrl: string;
+        mobileImageUrl: string;
     }>
 ) {
     const form = new FormData();
@@ -1694,6 +1699,7 @@ export async function updateAdminBanner(
     if (payload.height !== undefined) form.append('height', String(payload.height));
     if (payload.image) form.append('image', payload.image);
     if (payload.imageUrl) form.append('imageUrl', payload.imageUrl);
+    if (payload.mobileImageUrl !== undefined) form.append('mobileImageUrl', payload.mobileImageUrl);
 
     const data = await request(`/admin/banners/${encodeURIComponent(id)}`, {
         method: 'PATCH',

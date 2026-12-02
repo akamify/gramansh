@@ -139,10 +139,10 @@ export default function SpotlightProductsSection({
                 key={index}
                 className="overflow-hidden rounded-[28px] border border-[#eadfcd] bg-white p-4 shadow-[0_14px_35px_rgba(87,67,25,0.05)]"
               >
-                <div className="aspect-[4/4.4] animate-pulse rounded-[22px] bg-[linear-gradient(135deg,#f5efe4_0%,#ece4d2_100%)]" />
-                <div className="mt-4 h-4 w-2/3 animate-pulse rounded bg-[#ece4d2]" />
-                <div className="mt-3 h-3 w-1/3 animate-pulse rounded bg-[#f2ead8]" />
-                <div className="mt-5 h-11 animate-pulse rounded-2xl bg-[#ece4d2]" />
+                <div className="aspect-[4/4.4] rounded-[22px] bg-[linear-gradient(135deg,#f5efe4_0%,#ece4d2_100%)]" />
+                <div className="mt-4 h-4 w-2/3 rounded bg-[#ece4d2]" />
+                <div className="mt-3 h-3 w-1/3 rounded bg-[#f2ead8]" />
+                <div className="mt-5 h-11 rounded-2xl bg-[#ece4d2]" />
               </div>
             ))}
           </div>
@@ -171,7 +171,7 @@ export default function SpotlightProductsSection({
                 <article
                   key={product.id}
                   data-product-card
-                  className="group flex h-full flex-col overflow-hidden rounded-[30px] border border-[#eadfcd] bg-white p-4 shadow-[0_14px_35px_rgba(87,67,25,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(87,67,25,0.12)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-[30px] border border-[#eadfcd] bg-white p-4 shadow-[0_14px_35px_rgba(87,67,25,0.05)] transition duration-300 hover:shadow-[0_20px_50px_rgba(87,67,25,0.12)]"
                 >
                   <Link
                     href={createProductHref(product)}

@@ -32,6 +32,7 @@ type BannerFormState = {
   subtitle: string;
   targetUrl: string;
   imageUrl: string;
+  mobileImageUrl: string;
   order: string;
   isActive: boolean;
   imageFile: File | null;
@@ -42,6 +43,7 @@ const initialForm: BannerFormState = {
   subtitle: "",
   targetUrl: "",
   imageUrl: "",
+  mobileImageUrl: "",
   order: "0",
   isActive: true,
   imageFile: null,
@@ -233,6 +235,7 @@ export default function AdminBannersPage() {
         subtitle: form.subtitle.trim(),
         targetUrl: form.targetUrl.trim(),
         imageUrl: form.imageUrl.trim() || undefined,
+        mobileImageUrl: form.mobileImageUrl.trim(),
         order: Number(form.order || 0),
         isActive: form.isActive,
         image: form.imageFile || undefined,
@@ -265,6 +268,7 @@ export default function AdminBannersPage() {
       subtitle: item.subtitle || "",
       targetUrl: item.targetUrl || "",
       imageUrl: item.imageUrl || "",
+      mobileImageUrl: item.mobileImageUrl || "",
       order: String(item.order ?? 0),
       isActive: item.isActive !== false,
       imageFile: null,
@@ -717,8 +721,14 @@ export default function AdminBannersPage() {
                 </div>
 
                 <label className="grid gap-2">
+                  <span className="text-xs font-black text-slate-500">Mobile banner image URL (optional)</span>
+                  <input type="url" value={form.mobileImageUrl} onChange={event => setForm(current => ({ ...current, mobileImageUrl: event.target.value }))} placeholder="https://images.com/mobile-banner.webp" className="h-11 rounded-[12px] border border-slate-300 bg-white px-4 text-sm text-slate-950" />
+                  <span className="text-xs leading-5 text-slate-500">Recommended: 1080 × 1350 px (4:5) for mobile. Desktop: 1920 × 640 px (3:1). Keep text and products away from the edges. Without a mobile image, a taller layout with readable text is shown.</span>
+                </label>
+
+                <label className="grid gap-2">
                   <span className="text-xs font-black text-slate-500">
-                    Upload New Asset
+                    Upload Desktop Asset
                   </span>
 
                   <div className="relative flex min-h-24 cursor-pointer flex-col items-center justify-center rounded-[14px] border border-dashed border-slate-300 bg-slate-50 px-4 py-5 text-center transition hover:border-slate-400 hover:bg-white">

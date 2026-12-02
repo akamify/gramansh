@@ -1,205 +1,108 @@
-import Image from "next/image";
+﻿"use client";
+
+import { useState } from "react";
+import { getImageProps } from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeCheck,
-  ShieldCheck,
-  ShoppingBag,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Leaf, ShieldCheck } from "lucide-react";
+import type { PublicBanner } from "@/app/lib/publicDataClient";
 
-const HERO_IMAGE = "/banner2.png";
+type HeroSectionProps = { initialBanners?: PublicBanner[]; managed?: boolean };
+const MOBILE_BANNER = "/banner-mobile.webp";
+const safeHref = (href: string) =>
+  /^(\/(?!\/)|https?:\/\/)/i.test(href) ? href : "/shop";
+const { props: desktopImage } = getImageProps({
+  src: "/banner2.png",
+  alt: "Gram Ansh cold pressed oils and natural masalas",
+  width: 2172,
+  height: 724,
+  sizes: "(max-width: 1536px) 100vw, 1536px",
+});
 
-type HeroSectionProps = {
-  initialBanners?: unknown[];
-  managed?: boolean;
-};
+export default function HeroSection({ initialBanners = [] }: HeroSectionProps) {
+  const [selected, setSelected] = useState(0);
+  const banners = initialBanners.filter((banner) => banner.img);
+  const index = selected % Math.max(1, banners.length);
+  const banner = banners[index];
+  const href = safeHref(banner?.href || "/shop");
+  const title =
+    banner?.title || "Gram Ansh cold pressed oils and natural masalas";
 
-export default function HeroSection({}: HeroSectionProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-[#f4efe4] px-1 py-1 sm:px-1.5 sm:py-1.5 lg:px-2 lg:py-2">
-      {/* Subtle page background decoration */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute -left-32 top-0 h-72 w-72 rounded-full bg-[#6f9754]/10 blur-3xl" />
-        <div className="absolute -right-28 bottom-0 h-80 w-80 rounded-full bg-[#bd853b]/10 blur-3xl" />
-      </div>
-
-      <div className="mx-auto w-full max-w-[1536px]">
-        <div className="group overflow-hidden rounded-[5px] border border-[#d8cdb8] bg-[#fffdf8] shadow-[0_18px_55px_rgba(50,39,18,0.12)]">
-          {/* Banner */}
-          <div className="relative aspect-[3/1] w-full overflow-hidden bg-[#e9e1d2]">
-            <Image
-              src={HERO_IMAGE}
-              alt="Gram Ansh cold pressed oils and natural masala products"
-              fill
-              priority
+    <section
+      aria-label="Gram Ansh highlights"
+      className="bg-[#f5f0e5] px-3 py-3 sm:px-5 lg:px-8 lg:py-5"
+    >
+      <div className="mx-auto max-w-[1536px] overflow-hidden rounded-2xl border border-[#e0d6c3] bg-[#fffcf5]">
+        <h1 className="sr-only">
+          Gram Ansh cold pressed oils and natural masalas
+        </h1>
+        <Link
+          href={href}
+          aria-label="Shop Gram Ansh oils and natural masalas"
+          className="relative block aspect-[1092/1440] overflow-hidden bg-[#efe6d5] md:aspect-[3/1]"
+        >
+          <picture>
+            <source
+              media="(min-width: 768px)"
+              srcSet={banner?.img || desktopImage.srcSet || desktopImage.src}
+              sizes={banner ? undefined : desktopImage.sizes}
+            />
+            <img
+              src={MOBILE_BANNER}
+              alt="Gram Ansh: प्रकृति का अंश, आपके लिए विशेष — cold pressed oils and natural masalas"
+              width="1092"
+              height="1440"
               fetchPriority="high"
-              quality={100}
-              sizes="(max-width: 1536px) 100vw, 1536px"
-              className="object-cover object-center transition-transform duration-[1400ms] ease-out group-hover:scale-[1.006]"
+              decoding="async"
+              className="h-full w-full object-contain md:object-cover"
             />
-
-            {/* Very light overlays only for a premium finish */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,transparent_28%,transparent_78%,rgba(19,45,18,0.08)_100%)]"
-            />
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-[12%] bg-gradient-to-r from-white/10 to-transparent"
-            />
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-[12%] bg-gradient-to-l from-[#173716]/5 to-transparent"
-            />
+          </picture>
+        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e5dccd] px-4 py-3 sm:px-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-primary">
+            <span className="inline-flex items-center gap-2">
+              <Leaf className="h-4 w-4 text-secondary" />
+              Oils & natural masalas
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-secondary" />
+              Everyday essentials
+            </span>
           </div>
-
-          {/* Desktop bottom action strip */}
-          <div className="hidden min-h-[70px] items-center border-t border-[#dfd3be] bg-[linear-gradient(90deg,#fffdf8_0%,#f8f1e5_48%,#fffdf8_100%)] sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-4 sm:px-4 sm:py-2.5 lg:min-h-[76px] lg:gap-6 lg:px-6">
-            {/* Trusted household essentials */}
-            <div className="flex min-w-0 items-center justify-start">
-              <div className="inline-flex min-w-0 items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#d7e1ce] bg-[#ebf2e5] text-[#2e652d]">
-                  <ShieldCheck
-                    className="h-[18px] w-[18px]"
-                    strokeWidth={2.4}
-                  />
-                </span>
-
-                <div className="min-w-0">
-                  <p className="truncate text-[9px] font-black uppercase tracking-[0.18em] text-[#8a5a2d] lg:text-[10px]">
-                    Trusted Household
-                  </p>
-
-                  <p className="mt-0.5 truncate text-[11px] font-extrabold text-[#284e24] lg:text-xs">
-                    Natural everyday essentials
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Quality assured stays in the center */}
-            <div className="flex items-center justify-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#dce3d5] bg-white/75 px-3.5 py-2 shadow-[0_7px_20px_rgba(45,66,30,0.06)] backdrop-blur-sm lg:px-4">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#e8f1e2] text-[#2f652c]">
-                  <BadgeCheck
-                    className="h-4 w-4"
-                    strokeWidth={2.5}
-                  />
-                </span>
-
-                <span className="whitespace-nowrap text-[9px] font-black uppercase tracking-[0.17em] text-[#725033] lg:text-[10px]">
-                  Quality Assured
-                </span>
-              </div>
-            </div>
-
-            {/* Actions */}
-            <div className="flex items-center justify-end gap-2.5">
-              <Link
-                href="/shop"
-                aria-label="Shop Gram Ansh products"
-                className="group/button inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,#245b25_0%,#39752f_100%)] px-4 text-[10px] font-black uppercase tracking-[0.12em] text-white shadow-[0_10px_25px_rgba(35,84,34,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(35,84,34,0.34)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3c7433] focus-visible:ring-offset-2 active:translate-y-0 lg:min-h-12 lg:px-5 lg:text-[11px]"
+          <Link
+            href={href}
+            className="inline-flex min-h-11 items-center gap-3 rounded-xl bg-primary px-5 text-sm font-bold text-white transition-colors hover:bg-primary-container"
+          >
+            Shop the range
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          {banners.length > 1 && (
+            <div
+              className="hidden items-center gap-2 md:flex"
+              aria-label="Desktop banner controls"
+            >
+              <button
+                aria-label="Previous banner"
+                onClick={() =>
+                  setSelected((index + banners.length - 1) % banners.length)
+                }
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant/50 bg-white"
               >
-                <ShoppingBag
-                  className="h-4 w-4 shrink-0"
-                  strokeWidth={2.5}
-                />
-
-                <span className="whitespace-nowrap">Shop Now</span>
-
-                <ArrowRight
-                  className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/button:translate-x-1"
-                  strokeWidth={2.6}
-                />
-              </Link>
-
-              <Link
-                href="/shop"
-                aria-label="Explore all Gram Ansh product ranges"
-                className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-[#d3c2a4] bg-white px-4 text-[9px] font-black uppercase tracking-[0.12em] text-[#704722] shadow-[0_8px_20px_rgba(63,48,23,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#af7c3c] hover:bg-[#fffdf8] hover:text-[#2d5d29] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b07b3d] focus-visible:ring-offset-2 active:translate-y-0 lg:min-h-12 lg:px-5 lg:text-[10px]"
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <span className="px-1 text-xs tabular-nums" aria-live="polite">
+                {index + 1} / {banners.length}
+              </span>
+              <button
+                aria-label="Next banner"
+                onClick={() => setSelected((index + 1) % banners.length)}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant/50 bg-white"
               >
-                Explore Range
-              </Link>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <span className="sr-only">{title}</span>
             </div>
-          </div>
-
-          {/* Mobile bottom content */}
-          <div className="border-t border-[#e2d6c2] bg-[linear-gradient(180deg,#fffdf9_0%,#f8f1e5_100%)] p-2.5 sm:hidden">
-            {/* Trust badges */}
-            <div className="grid grid-cols-2 gap-2">
-              <div className="flex min-w-0 items-center gap-2 rounded-xl border border-[#dfd5c3] bg-white/80 px-2.5 py-2 shadow-[0_5px_15px_rgba(56,43,20,0.05)]">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eaf2e4] text-[#30642d]">
-                  <ShieldCheck
-                    className="h-4 w-4"
-                    strokeWidth={2.4}
-                  />
-                </span>
-
-                <div className="min-w-0">
-                  <p className="truncate text-[7px] font-black uppercase tracking-[0.12em] text-[#98622d]">
-                    Trusted Household
-                  </p>
-
-                  <p className="mt-0.5 truncate text-[9px] font-extrabold text-[#31552a]">
-                    Essentials
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex min-w-0 items-center gap-2 rounded-xl border border-[#dfd5c3] bg-white/80 px-2.5 py-2 shadow-[0_5px_15px_rgba(56,43,20,0.05)]">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eaf2e4] text-[#30642d]">
-                  <BadgeCheck
-                    className="h-4 w-4"
-                    strokeWidth={2.5}
-                  />
-                </span>
-
-                <div className="min-w-0">
-                  <p className="truncate text-[7px] font-black uppercase tracking-[0.12em] text-[#98622d]">
-                    Carefully Selected
-                  </p>
-
-                  <p className="mt-0.5 truncate text-[9px] font-extrabold text-[#31552a]">
-                    Quality Assured
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Mobile actions */}
-            <div className="mt-2.5 grid grid-cols-[1.15fr_1fr] gap-2">
-              <Link
-                href="/shop"
-                aria-label="Shop Gram Ansh products"
-                className="group/button inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[linear-gradient(135deg,#245b25_0%,#3e7933_100%)] px-3 text-[9px] font-black uppercase tracking-[0.11em] text-white shadow-[0_10px_22px_rgba(35,84,34,0.25)] transition-transform active:scale-[0.98]"
-              >
-                <ShoppingBag
-                  className="h-3.5 w-3.5 shrink-0"
-                  strokeWidth={2.5}
-                />
-
-                <span className="whitespace-nowrap">Shop Now</span>
-
-                <ArrowRight
-                  className="h-3.5 w-3.5 shrink-0 transition-transform group-hover/button:translate-x-0.5"
-                  strokeWidth={2.6}
-                />
-              </Link>
-
-              <Link
-                href="/shop"
-                aria-label="Explore all Gram Ansh product ranges"
-                className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-xl border border-[#d3c2a5] bg-white px-2 text-[8px] font-black uppercase tracking-[0.1em] text-[#704722] shadow-[0_6px_16px_rgba(63,48,23,0.07)] transition-transform active:scale-[0.98]"
-              >
-                Explore Range
-              </Link>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

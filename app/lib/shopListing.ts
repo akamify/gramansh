@@ -135,11 +135,13 @@ export function resolveListingVariant(p: ListingProduct, selectedWeights: string
   };
 }
 
-/** Union of variant labels from catalog + common defaults for filter chips. */
+/** Only offer pack sizes that can actually match a product in this catalog. */
 export function collectWeightOptions(products: ListingProduct[]): string[] {
   const set = new Set<string>();
   const defaults = ["100g", "250g", "500g", "1kg", "2kg", "5kg"];
-  defaults.forEach((d) => set.add(d));
+  defaults.forEach((d) => {
+    if (products.some((p) => !p.variants?.length && productMatchesWeightFilters(p, [d]))) set.add(d);
+  });
   for (const p of products) {
     p.variants?.forEach((v) => {
       const lab = String(v?.label || "").trim();
