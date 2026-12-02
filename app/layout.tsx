@@ -5,6 +5,7 @@ import Script from "next/script";
 import "./globals.css";
 import ClientWrapper from "./components/ClientWrapper";
 import MetaPixel from "./components/MetaPixel";
+import { META_PIXEL_ID } from "./lib/metaPixel";
 import { Providers } from "./context/providers";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -33,6 +34,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <Script id="meta-pixel" strategy="beforeInteractive">
+          {`!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '${META_PIXEL_ID}');`}
+        </Script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
@@ -74,7 +86,7 @@ export default function RootLayout({
             height="1"
             width="1"
             style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=996611950188434&ev=PageView&noscript=1"
+            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
             alt=""
           />
         </noscript>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/app/context/CartContext";
@@ -26,6 +26,7 @@ import {
 } from "@/app/lib/backendProducts";
 import { createProductHref, getProductImageSources } from "@/app/data/products";
 import CheckoutEmailOtpModal from "./components/CheckoutEmailOtpModal";
+import { commerceEventData, trackMetaEvent, trackMetaPurchase } from "@/app/lib/metaPixel";
 
 declare global {
   interface Window {
@@ -122,6 +123,9 @@ export default function CheckoutPage() {
     "Razorpay",
   );
   const [buyNowItem, setBuyNowItem] = useState<BuyNowItem | null>(null);
+  const [isBuyNowReady, setIsBuyNowReady] = useState(false);
+  const checkoutTracked = useRef(false);
+  const paymentMethodsTracked = useRef(new Set<string>());
   const [addresses, setAddresses] = useState<UserAddress[]>([]);
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(
     null,
@@ -175,14 +179,20 @@ export default function CheckoutPage() {
     : "";
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("sr_buy_now_item");
-    if (!saved) return;
     try {
-      setBuyNowItem(JSON.parse(saved));
+      const saved = window.localStorage.getItem("sr_buy_now_item");
+      if (saved) setBuyNowItem(JSON.parse(saved));
     } catch {
-      window.localStorage.removeItem("sr_buy_now_item");
+      try { window.localStorage.removeItem("sr_buy_now_item"); } catch { /* Storage may be disabled. */ }
+    } finally {
+      setIsBuyNowReady(true);
     }
   }, []);
+
+  useEffect(() => {
+    if (isPageLoading || !isBuyNowReady || !checkoutItems.length || checkoutTracked.current) return;
+    checkoutTracked.current = trackMetaEvent("InitiateCheckout", commerceEventData(checkoutItems, total));
+  }, [isPageLoading, isBuyNowReady, checkoutItems, total]);
 
   useEffect(() => {
     const script = document.createElement("script");
@@ -555,6 +565,12 @@ export default function CheckoutPage() {
     }
     setIsProcessing(true);
     setPaymentError("");
+    // The customer has confirmed a payment method and a valid delivery address.
+    if (!paymentMethodsTracked.current.has(paymentMethod)) {
+      if (trackMetaEvent("AddPaymentInfo", {
+        ...commerceEventData(checkoutItems, total), payment_method: paymentMethod,
+      })) paymentMethodsTracked.current.add(paymentMethod);
+    }
     try {
       const orderData = (await createBackendOrder(
         checkoutItems.map((item) => ({
@@ -570,6 +586,10 @@ export default function CheckoutPage() {
         effectiveEmail,
       )) as Record<string, unknown>;
       if (paymentMethod === "COD") {
+        trackMetaPurchase(String(orderData.order_id || orderData.local_order_id || ""), {
+          ...commerceEventData(checkoutItems, Number(orderData.amount ?? Math.round(total * 100)) / 100),
+          currency: String(orderData.currency || "INR"), payment_method: "COD",
+        });
         window.localStorage.removeItem("sr_buy_now_item");
         if (!buyNowItem) clearCart();
         router.push(
@@ -613,6 +633,11 @@ export default function CheckoutPage() {
               email: effectiveEmail,
             })) as Record<string, unknown>;
             if (verified.status) {
+              trackMetaPurchase(String(verified.order_id || localOrderId || orderId), {
+                ...commerceEventData(checkoutItems, Number(verified.amount ?? orderData.amount) / 100),
+                currency: String(verified.currency || orderData.currency || "INR"),
+                payment_method: "Razorpay",
+              });
               window.localStorage.removeItem("sr_buy_now_item");
               if (!buyNowItem) clearCart();
               router.push(

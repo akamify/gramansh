@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { addCartItem, clearCartItems, fetchCartItems, updateCartItem } from '@/app/lib/apiClient';
+import { commerceEventData, trackMetaEvent } from '@/app/lib/metaPixel';
 
 export interface CartItem {
   id: number;
@@ -182,6 +183,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (Array.isArray(serverItems)) {
           setItems(normalizeServerItems(serverItems));
         }
+        trackMetaEvent('AddToCart', commerceEventData([safeItem]));
       })
       .catch((error) => {
         // Roll back local add when backend rejects (e.g. out of stock).
@@ -242,6 +244,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const serverItems = await updateCartItem(id, size, nextQty, color);
       if (Array.isArray(serverItems)) {
         setItems(normalizeServerItems(serverItems));
+      }
+      if (nextQty > current.qty) {
+        trackMetaEvent('AddToCart', commerceEventData([{ ...current, qty: nextQty - current.qty }]));
       }
       return true;
     } catch (error) {
